@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>JUJUR — Jumpa Jurnal | Pencarian Riset &amp; Publikasi Indonesia</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            crystal: '#007AFF',
+            crystalHover: '#0062CC',
+            emeraldSoft: '#10B981',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Pre-render Theme Init (Prevent Flash of Unstyled Theme) -->
+  <script>
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('jujur_jurnal_theme') || localStorage.getItem('jurnal_id_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* =====================================================================
+       LIQUID GLASS DUAL-THEME SYSTEM (LIGHT / DAY & DARK / NIGHT)
+    ====================================================================== */
+    :root {
+      --bg-base: #F0F4FA;
+      --bg-gradient: linear-gradient(135deg, #F0F4FA 0%, #E2EBF8 50%, #ECE8FF 100%);
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-hover: rgba(255, 255, 255, 0.85);
+      --glass-bg-strong: rgba(255, 255, 255, 0.88);
+      --glass-inner: rgba(255, 255, 255, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
+      --glass-specular: inset 0 1px 1.5px rgba(255, 255, 255, 0.96);
+
+      --pill-bg: rgba(255, 255, 255, 0.65);
+      --pill-hover: rgba(255, 255, 255, 0.92);
+      --badge-neutral-bg: rgba(15, 23, 42, 0.06);
+      --skeleton-pulse: rgba(203, 213, 225, 0.65);
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230F172A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    }
+
+    html.dark {
+      --bg-base: #090C14;
+      --bg-gradient: linear-gradient(135deg, #090C14 0%, #0D1424 50%, #111326 100%);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --glass-bg: rgba(24, 27, 36, 0.58);
+      --glass-bg-hover: rgba(32, 37, 50, 0.74);
+      --glass-bg-strong: rgba(20, 24, 34, 0.86);
+      --glass-inner: rgba(15, 18, 26, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.38), 0 2px 8px rgba(0, 0, 0, 0.25);
+      --glass-specular: inset 0 1px 1px rgba(255, 255, 255, 0.16);
+
+      --pill-bg: rgba(30, 35, 48, 0.62);
+      --pill-hover: rgba(45, 52, 70, 0.82);
+      --badge-neutral-bg: rgba(255, 255, 255, 0.08);
+      --skeleton-pulse: rgba(51, 65, 85, 0.5);
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F8FAFC' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Ambient Mesh Aura Background */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--bg-gradient);
+      overflow: hidden;
+      pointer-events: none;
+      transition: background 0.35s ease;
+    }
+
+    .aura-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(90px);
+      opacity: 0.75;
+      animation: floatSlow 18s ease-in-out infinite alternate;
+      transition: background 0.35s ease, opacity 0.35s ease;
+    }
+
+    .orb-1 {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, #BAE6FD 0%, rgba(186, 230, 253, 0) 70%);
+      top: -120px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 540px;
+      height: 540px;
+      background: radial-gradient(circle, #DDD6FE 0%, rgba(221, 214, 254, 0) 70%);
+      top: 16%;
+      right: -140px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, #CCFBF1 0%, rgba(204, 251, 241, 0) 70%);
+      bottom: -100px;
+      left: 25%;
+      animation-delay: -12s;
+    }
+
+    html.dark .orb-1 {
+      background: radial-gradient(circle, rgba(14, 116, 144, 0.42) 0%, rgba(14, 116, 144, 0) 70%);
+    }
+    html.dark .orb-2 {
+      background: radial-gradient(circle, rgba(67, 56, 202, 0.38) 0%, rgba(67, 56, 202, 0) 70%);
+    }
+    html.dark .orb-3 {
+      background: radial-gradient(circle, rgba(15, 118, 110, 0.32) 0%, rgba(15, 118, 110, 0) 70%);
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(28px, -24px) scale(1.06); }
+    }
+
+    /* Liquid Glass Surface Classes */
+    .liquid-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    html.dark .liquid-panel {
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+    }
+
+    .liquid-panel-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(32px) saturate(190%);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.22), var(--glass-specular);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .liquid-inner-box {
+      background: var(--glass-inner);
+      border: 1px solid var(--glass-border);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .liquid-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+      border-radius: 26px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    html.dark .liquid-card {
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+    }
+
+    .liquid-card:hover {
+      background: var(--glass-bg-hover);
+      transform: translateY(-2px);
+    }
+
+    .liquid-pill {
+      background: var(--pill-bg);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04), var(--glass-specular);
+      border-radius: 9999px;
+      color: var(--text-primary);
+      transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.15s ease;
+    }
+
+    .liquid-pill:hover {
+      background: var(--pill-hover);
+      border-color: rgba(0, 122, 255, 0.45);
+    }
+
+    .liquid-pill-active {
+      background: #007AFF !important;
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+      box-shadow: 0 8px 20px rgba(0, 122, 255, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+    }
+
+    .badge-neutral {
+      background: var(--badge-neutral-bg);
+      color: var(--text-primary);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .text-theme-primary { color: var(--text-primary); transition: color 0.35s ease; }
+    .text-theme-secondary { color: var(--text-secondary); transition: color 0.35s ease; }
+    .text-theme-muted { color: var(--text-muted); transition: color 0.35s ease; }
+    .skeleton-block { background: var(--skeleton-pulse); transition: background 0.35s ease; }
+
+    /* Custom Select Pill */
+    select.glass-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: var(--select-arrow);
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+
+    select.glass-select option {
+      background-color: #FFFFFF;
+      color: #0F172A;
+    }
+    html.dark select.glass-select option {
+      background-color: #161B26;
+      color: #F8FAFC;
+    }
+
+    /* Smooth Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 122, 255, 0.5);
+    }
+  </style>
+</head>
+<body class="selection:bg-crystal selection:text-white">
+
+  <!-- Ambient Liquid Aura Layer -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="aura-orb orb-1"></div>
+    <div class="aura-orb orb-2"></div>
+    <div class="aura-orb orb-3"></div>
+  </div>
+
+  <!-- FLOATING GLASS NAVBAR -->
+  <header class="sticky top-0 z-30 pt-3 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto liquid-panel rounded-full px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2">
+      
+      <!-- Brand Logo: JUJUR (Jumpa Jurnal) -->
+      <a href="#" onclick="resetToHome(event)" class="flex items-center gap-2.5 group pl-1">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-600 to-sky-400 flex items-center justify-center text-white shadow-sm flex-shrink-0 group-hover:scale-105 transition-transform">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex flex-col leading-none">
+            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-theme-primary">
+              JUJUR<span class="text-crystal">.</span>
+            </span>
+            <span class="text-[10px] sm:text-[11px] font-semibold tracking-wide text-theme-muted mt-0.5">
+              Jumpa Jurnal
+            </span>
+          </div>
+          <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/20">
+            🇮🇩 Indonesia
+          </span>
+        </div>
+      </a>
+
+      <!-- Right Controls: Theme Toggle (Siang / Gelap) + Saved Drawer Trigger -->
+      <div class="flex items-center gap-2">
+        <!-- Segmented Liquid Glass Theme Switcher -->
+        <div 
+          role="group" 
+          aria-label="Pilih Tema Tampilan"
+          class="liquid-inner-box rounded-full p-1 flex items-center gap-0.5"
+        >
+          <button 
+            type="button" 
+            id="themeLightBtn"
+            onclick="setTheme('light')"
+            class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
+            title="Mode Siang (Terang)"
+          >
+            <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <span class="hidden sm:inline">Siang</span>
+          </button>
+
+          <button 
+            type="button" 
+            id="themeDarkBtn"
+            onclick="setTheme('dark')"
+            class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
+            title="Mode Gelap (Malam)"
+          >
+            <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+            <span class="hidden sm:inline">Gelap</span>
+          </button>
+        </div>
+
+        <!-- Saved Reading List Drawer Button -->
+        <button 
+          type="button"
+          onclick="toggleSavedDrawer(true)"
+          class="liquid-pill px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer active:scale-95"
+        >
+          <svg class="w-4 h-4 text-crystal" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+          </svg>
+          <span class="hidden xs:inline sm:inline">Tersimpan</span>
+          <span id="savedBadgeCount" class="bg-crystal text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-7 pb-10">
+    
+    <!-- HERO & SEARCH SECTION -->
+    <section class="text-center mb-7">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full liquid-inner-box text-[11px] font-semibold text-crystal mb-3">
+        <span>JUJUR • Jumpa Jurnal Indonesia</span>
+      </div>
+      <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-theme-primary tracking-tight mb-2">
+        Temukan Referensi Jurnal Indonesia
+      </h1>
+      <p class="text-sm sm:text-base text-theme-muted max-w-xl mx-auto mb-6">
+        Telusuri publikasi ilmiah dari universitas &amp; jurnal di Indonesia lengkap dengan abstrak utuh dan format sitasi instan.
+      </p>
+
+      <!-- Floating Pill Search Bar -->
+      <form onsubmit="handleSearchSubmit(event)" class="max-w-2xl mx-auto mb-4">
+        <div class="liquid-panel rounded-full p-1.5 sm:p-2 flex items-center gap-2 focus-within:ring-2 focus-within:ring-crystal/40 transition-all">
+          <div class="pl-3.5 text-theme-muted">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Ketik topik skripsi, judul, atau kata kunci..." 
+            autocomplete="off"
+            class="w-full bg-transparent text-theme-primary placeholder:text-slate-400 dark:placeholder:text-slate-500 text-sm sm:text-base focus:outline-none py-2"
+          >
+          <button 
+            type="button" 
+            id="clearSearchBtn"
+            onclick="clearSearchInput()"
+            class="hidden text-theme-muted hover:text-theme-primary p-1.5 rounded-full cursor-pointer"
+            title="Hapus teks"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          <button 
+            type="submit"
+            class="bg-crystal hover:bg-crystalHover text-white font-semibold text-sm px-5 sm:px-6 py-2.5 rounded-full shadow-md shadow-blue-500/25 transition-all cursor-pointer active:scale-95 flex-shrink-0"
+          >
+            Cari
+          </button>
+        </div>
+      </form>
+
+      <!-- Popular Indonesian Topic Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2 max-w-2xl mx-auto mb-6" id="topicPillsContainer">
+        <button type="button" data-topic="Desain Komunikasi Visual" class="topic-pill liquid-pill px-3.5 py-1.5 text-xs font-medium text-theme-secondary hover:text-crystal cursor-pointer">
+          Desain Komunikasi Visual
+        </button>
+        <button type="button" data-topic="Kecerdasan Buatan" class="topic-pill liquid-pill px-3.5 py-1.5 text-xs font-medium text-theme-secondary hover:text-crystal cursor-pointer">
+          Kecerdasan Buatan
+        </button>
+        <button type="button" data-topic="UMKM Digital" class="topic-pill liquid-pill px-3.5 py-1.5 text-xs font-medium text-theme-secondary hover:text-crystal cursor-pointer">
+          UMKM Digital
+        </button>
+        <button type="button" data-topic="Kesehatan Masyarakat" class="topic-pill liquid-pill px-3.5 py-1.5 text-xs font-medium text-theme-secondary hover:text-crystal cursor-pointer">
+          Kesehatan Masyarakat
+        </button>
+        <button type="button" data-topic="Pendidikan Karakter" class="topic-pill liquid-pill px-3.5 py-1.5 text-xs font-medium text-theme-secondary hover:text-crystal cursor-pointer">
+          Pendidikan Karakter
+        </button>
+        <button type="button" data-topic="Teknik Informatika" class="topic-pill liquid-pill px-3.5 py-1.5 text-xs font-medium text-theme-secondary hover:text-crystal cursor-pointer">
+          Teknik Informatika
+        </button>
+      </div>
+
+      <!-- Clean Glass Filter Bar -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+        <!-- Scope Toggle: Semua Riset ID vs Berbahasa Indonesia -->
+        <button 
+          type="button" 
+          id="filterAllIdBtn"
+          onclick="setScopeFilter('all_id')"
+          class="liquid-pill liquid-pill-active px-4 py-2 text-xs font-semibold cursor-pointer"
+        >
+          Semua Riset ID
+        </button>
+
+        <button 
+          type="button" 
+          id="filterLangIdBtn"
+          onclick="setScopeFilter('lang_id')"
+          class="liquid-pill px-4 py-2 text-xs font-semibold cursor-pointer"
+        >
+          Berbahasa Indonesia
+        </button>
+
+        <!-- Open Access PDF Toggle -->
+        <button 
+          type="button" 
+          id="filterOaBtn"
+          onclick="toggleOaFilter()"
+          class="liquid-pill px-4 py-2 text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+        >
+          <span class="w-2 h-2 rounded-full bg-emeraldSoft"></span>
+          <span>Akses Gratis (PDF)</span>
+        </button>
+
+        <!-- Year Dropdown -->
+        <select 
+          id="yearFilterSelect" 
+          onchange="executeSearch(1)"
+          class="liquid-pill glass-select px-4 py-2 text-xs font-semibold focus:outline-none cursor-pointer"
+        >
+          <option value="all">Semua Tahun</option>
+          <option value="2024-2026">2024 – 2026</option>
+          <option value="2021-2023">2021 – 2023</option>
+          <option value="<=2020">&le; 2020</option>
+        </select>
+
+        <!-- Sort Dropdown -->
+        <select 
+          id="sortFilterSelect" 
+          onchange="executeSearch(1)"
+          class="liquid-pill glass-select px-4 py-2 text-xs font-semibold focus:outline-none cursor-pointer"
+        >
+          <option value="relevance">Paling Relevan</option>
+          <option value="recent">Terbaru</option>
+          <option value="cited">Paling Banyak Dikutip</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- RESULTS STATUS LINE -->
+    <div class="flex items-center justify-between px-2 mb-4 text-xs sm:text-sm text-theme-muted">
+      <p id="statusSummaryText">Memuat publikasi riset Indonesia terbaru...</p>
+      <span id="pageBadgeTop" class="font-medium text-theme-primary hidden sm:inline">Halaman 1</span>
+    </div>
+
+    <!-- LOADING SKELETON (LIQUID GLASS SHIMMER) -->
+    <div id="loadingSkeleton" class="space-y-4">
+      <div class="liquid-card p-6 animate-pulse space-y-3">
+        <div class="flex gap-2">
+          <div class="h-5 w-16 skeleton-block rounded-full"></div>
+          <div class="h-5 w-24 skeleton-block rounded-full"></div>
+        </div>
+        <div class="h-6 w-3/4 skeleton-block rounded-xl"></div>
+        <div class="h-4 w-1/2 skeleton-block rounded-lg"></div>
+        <div class="h-14 w-full skeleton-block rounded-xl"></div>
+      </div>
+      <div class="liquid-card p-6 animate-pulse space-y-3">
+        <div class="flex gap-2">
+          <div class="h-5 w-16 skeleton-block rounded-full"></div>
+          <div class="h-5 w-24 skeleton-block rounded-full"></div>
+        </div>
+        <div class="h-6 w-2/3 skeleton-block rounded-xl"></div>
+        <div class="h-4 w-2/5 skeleton-block rounded-lg"></div>
+        <div class="h-14 w-full skeleton-block rounded-xl"></div>
+      </div>
+    </div>
+
+    <!-- ERROR STATE CARD -->
+    <div id="errorStateCard" class="hidden liquid-card p-8 text-center">
+      <div class="w-12 h-12 rounded-full bg-red-500/15 text-red-500 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+        </svg>
+      </div>
+      <h3 class="font-display font-bold text-lg text-theme-primary mb-1">Koneksi Terganggu</h3>
+      <p id="errorMessageText" class="text-sm text-theme-muted max-w-md mx-auto mb-5">
+        Tidak dapat terhubung ke server indeks jurnal. Periksa koneksi internet Anda lalu coba lagi.
+      </p>
+      <button 
+        type="button" 
+        onclick="executeSearch(currentPage)"
+        class="bg-crystal hover:bg-crystalHover text-white text-sm font-semibold px-6 py-2.5 rounded-full cursor-pointer"
+      >
+        Muat Ulang
+      </button>
+    </div>
+
+    <!-- EMPTY STATE CARD -->
+    <div id="emptyStateCard" class="hidden liquid-card p-10 text-center">
+      <div class="w-12 h-12 rounded-full bg-blue-500/15 text-crystal flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <h3 class="font-display font-bold text-lg text-theme-primary mb-1">Jurnal Tidak Ditemukan</h3>
+      <p class="text-sm text-theme-muted max-w-md mx-auto mb-5">
+        Belum ada publikasi Indonesia yang cocok dengan filter tersebut. Coba gunakan kata kunci lebih umum atau pilih "Semua Riset ID".
+      </p>
+      <button 
+        type="button" 
+        onclick="resetAllFilters()"
+        class="bg-crystal hover:bg-crystalHover text-white text-sm font-semibold px-6 py-2.5 rounded-full cursor-pointer"
+      >
+        Tampilkan Semua Riset Indonesia
+      </button>
+    </div>
+
+    <!-- JOURNAL RESULTS LIST -->
+    <div id="resultsContainer" class="space-y-4"></div>
+
+    <!-- PAGINATION BAR -->
+    <div id="paginationContainer" class="hidden mt-8 flex items-center justify-center gap-3">
+      <button 
+        id="prevPageBtn"
+        type="button"
+        onclick="changePage(-1)"
+        class="liquid-pill px-5 py-2.5 text-xs sm:text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+      >
+        &larr; Sebelumnya
+      </button>
+      <span id="pageIndicatorBottom" class="liquid-panel px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-theme-primary">
+        1 / 1
+      </span>
+      <button 
+        id="nextPageBtn"
+        type="button"
+        onclick="changePage(1)"
+        class="liquid-pill px-5 py-2.5 text-xs sm:text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+      >
+        Selanjutnya &rarr;
+      </button>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       MINIMALIST LIQUID GLASS FOOTER WITH CREDIT
+  ====================================================================== -->
+  <footer class="max-w-4xl mx-auto px-4 sm:px-6 pb-8 pt-2">
+    <div class="liquid-panel rounded-full px-5 py-3 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs text-theme-muted">
+      <div class="flex items-center gap-1.5">
+        <span class="font-display font-bold text-theme-primary">JUJUR</span>
+        <span>(Jumpa Jurnal) • Mesin Pencari Publikasi Ilmiah Indonesia</span>
+      </div>
+      <div class="font-medium text-theme-secondary">
+        by <span class="font-display font-bold text-crystal">Liant Graph</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL: DETAIL JURNAL, ABSTRAK & SITASI INSTAN
+  ====================================================================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="liquid-panel-strong w-full max-w-2xl rounded-t-[28px] sm:rounded-[28px] max-h-[90vh] flex flex-col overflow-hidden">
+      
+      <!-- Modal Top Header -->
+      <div class="px-6 py-4 border-b border-slate-400/15 flex items-center justify-between gap-3">
+        <div id="modalHeaderBadges" class="flex flex-wrap items-center gap-2"></div>
+        <button 
+          type="button" 
+          onclick="closeDetailModal()"
+          class="w-8 h-8 rounded-full liquid-pill flex items-center justify-center cursor-pointer"
+          aria-label="Tutup"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <div>
+          <h2 id="modalTitle" class="font-display font-bold text-xl sm:text-2xl text-theme-primary leading-snug mb-2"></h2>
+          <p id="modalAuthors" class="text-sm font-medium text-crystal mb-1"></p>
+          <p id="modalInstitutionVenue" class="text-xs sm:text-sm text-theme-muted"></p>
+        </div>
+
+        <!-- Abstract Section -->
+        <div class="liquid-inner-box rounded-2xl p-4 sm:p-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-theme-muted mb-2">Abstrak Penelitian</h3>
+          <p id="modalAbstract" class="text-sm sm:text-[15px] text-theme-secondary leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <!-- Instant Citation Section -->
+        <div class="liquid-inner-box rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-theme-muted">Sitasi Otomatis</h3>
+            <div class="flex gap-1 bg-slate-500/15 p-1 rounded-full">
+              <button type="button" onclick="switchModalCitationFormat('apa')" data-cite-tab="apa" class="modal-cite-tab px-3 py-1 rounded-full text-xs font-semibold bg-crystal text-white shadow-sm cursor-pointer">
+                APA 7th
+              </button>
+              <button type="button" onclick="switchModalCitationFormat('ieee')" data-cite-tab="ieee" class="modal-cite-tab px-3 py-1 rounded-full text-xs font-semibold text-theme-muted hover:text-theme-primary cursor-pointer">
+                IEEE
+              </button>
+              <button type="button" onclick="switchModalCitationFormat('mla')" data-cite-tab="mla" class="modal-cite-tab px-3 py-1 rounded-full text-xs font-semibold text-theme-muted hover:text-theme-primary cursor-pointer">
+                MLA 9th
+              </button>
+              <button type="button" onclick="switchModalCitationFormat('bibtex')" data-cite-tab="bibtex" class="modal-cite-tab px-3 py-1 rounded-full text-xs font-semibold text-theme-muted hover:text-theme-primary cursor-pointer">
+                BibTeX
+              </button>
+            </div>
+          </div>
+
+          <textarea 
+            id="modalCitationBox" 
+            rows="3" 
+            readonly
+            class="w-full liquid-inner-box rounded-xl p-3 font-mono text-xs text-theme-primary focus:outline-none resize-none leading-relaxed"
+          ></textarea>
+
+          <div class="flex justify-end">
+            <button 
+              type="button" 
+              onclick="copyModalCitation()"
+              class="liquid-pill px-4 py-2 text-xs font-semibold text-crystal hover:bg-crystal hover:text-white flex items-center gap-1.5 cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+              </svg>
+              <span>Salin Sitasi</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Bottom Actions -->
+      <div class="px-6 py-4 border-t border-slate-400/15 flex flex-wrap items-center justify-between gap-3">
+        <button 
+          id="modalSaveToggleBtn"
+          type="button" 
+          class="liquid-pill px-5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer"
+        >
+          Simpan Jurnal
+        </button>
+
+        <a 
+          id="modalPdfLink" 
+          href="#" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="bg-crystal hover:bg-crystalHover text-white text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-md shadow-blue-500/25 inline-flex items-center gap-1.5"
+        >
+          <span>Buka PDF / Jurnal</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SIDE DRAWER: DAFTAR JURNAL TERSIMPAN
+  ====================================================================== -->
+  <div id="savedDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-md flex justify-end">
+    <aside class="liquid-panel-strong w-full max-w-md h-full flex flex-col overflow-hidden rounded-l-[28px] border-l">
+      
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-slate-400/15 flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-bold text-lg sm:text-xl text-theme-primary">
+            Tersimpan (<span id="savedModalCount">0</span>)
+          </h2>
+          <p class="text-xs text-theme-muted">Koleksi referensi tersimpan di browser Anda</p>
+        </div>
+        <button 
+          type="button" 
+          onclick="toggleSavedDrawer(false)"
+          class="w-8 h-8 rounded-full liquid-pill flex items-center justify-center cursor-pointer"
+          aria-label="Tutup Daftar Tersimpan"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Export & Bulk Actions Bar -->
+      <div class="px-6 py-3.5 border-b border-slate-400/15 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button 
+            type="button" 
+            onclick="downloadBibliographyTxt()"
+            class="bg-crystal hover:bg-crystalHover text-white text-xs font-semibold px-3.5 py-2 rounded-full shadow-sm cursor-pointer"
+          >
+            Ekspor .TXT
+          </button>
+          <button 
+            type="button" 
+            onclick="downloadBibliographyBib()"
+            class="liquid-pill px-3.5 py-2 text-xs font-semibold cursor-pointer"
+          >
+            Ekspor .BIB
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button 
+            type="button" 
+            onclick="copyAllBibliographyApa()"
+            class="liquid-pill px-3 py-1.5 text-xs font-semibold text-crystal cursor-pointer"
+          >
+            Salin APA
+          </button>
+          <button 
+            type="button" 
+            onclick="clearAllSavedPapers()"
+            class="px-2.5 py-1.5 rounded-full text-xs font-semibold text-red-500 hover:bg-red-500/10 cursor-pointer"
+          >
+            Hapus
+          </button>
+        </div>
+      </div>
+
+      <!-- Saved Items List -->
+      <div id="savedItemsList" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+    </aside>
+  </div>
+
+  <!-- FLOATING GLASS TOAST NOTIFICATION -->
+  <div id="glassToast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 liquid-panel-strong px-5 py-3 rounded-full text-xs sm:text-sm font-semibold text-theme-primary flex items-center gap-2.5 shadow-xl">
+    <span class="w-2.5 h-2.5 rounded-full bg-emeraldSoft"></span>
+    <span id="glassToastText">Berhasil disalin</span>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC (DUAL-THEME + 100% INDONESIAN JOURNAL ENGINE)
+  ====================================================================== -->
+  <script>
+    /**
+     * STATE VARIABLES
+     */
+    let papersList = [];
+    let currentPage = 1;
+    const perPage = 10;
+    let totalMatches = 0;
+
+    // Filter state focused on Indonesia
+    let scopeMode = 'all_id'; // 'all_id' (country_code:ID) | 'lang_id' (country_code:ID + language:id)
+    let onlyOpenAccess = false;
+    let activeDetailPaper = null;
+    let activeCiteStyle = 'apa';
+    let savedPapers = [];
+
+    const STORAGE_KEY = 'jujur_jumpa_jurnal_saved_v1';
+    const THEME_STORAGE_KEY = 'jujur_jurnal_theme';
+
+    /**
+     * INITIALIZE APP ON LOAD
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      syncThemeButtonsUI();
+      loadSavedPapers();
+      bindEvents();
+      executeSearch(1);
+    });
+
+    /**
+     * DUAL-THEME CONTROLLER (MODE SIANG & MODE GELAP)
+     */
+    function setTheme(theme) {
+      const htmlEl = document.documentElement;
+      if (theme === 'dark') {
+        htmlEl.classList.add('dark');
+      } else {
+        htmlEl.classList.remove('dark');
+      }
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      } catch (e) {}
+      syncThemeButtonsUI();
+    }
+
+    function syncThemeButtonsUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const lightBtn = document.getElementById('themeLightBtn');
+      const darkBtn = document.getElementById('themeDarkBtn');
+
+      if (!lightBtn || !darkBtn) return;
+
+      if (isDark) {
+        darkBtn.classList.add('bg-crystal', 'text-white', 'shadow-sm');
+        darkBtn.classList.remove('text-theme-muted');
+        lightBtn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        lightBtn.classList.add('text-theme-muted');
+      } else {
+        lightBtn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+        lightBtn.classList.remove('text-theme-muted');
+        darkBtn.classList.remove('bg-crystal', 'text-white', 'shadow-sm');
+        darkBtn.classList.add('text-theme-muted');
+      }
+    }
+
+    function bindEvents() {
+      // Topic quick pills
+      document.querySelectorAll('.topic-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const topic = pill.getAttribute('data-topic');
+          const input = document.getElementById('searchInput');
+          input.value = topic;
+          updateClearButtonVisibility();
+
+          document.querySelectorAll('.topic-pill').forEach(p => p.classList.remove('liquid-pill-active'));
+          pill.classList.add('liquid-pill-active');
+
+          executeSearch(1);
+        });
+      });
+
+      // Show/hide clear button on search input
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', () => {
+        updateClearButtonVisibility();
+        document.querySelectorAll('.topic-pill').forEach(p => p.classList.remove('liquid-pill-active'));
+      });
+
+      // Close modals/drawer on Escape key or backdrop click
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDetailModal();
+          toggleSavedDrawer(false);
+        }
+      });
+
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeDetailModal();
+      });
+
+      document.getElementById('savedDrawerBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'savedDrawerBackdrop') toggleSavedDrawer(false);
+      });
+    }
+
+    function updateClearButtonVisibility() {
+      const val = document.getElementById('searchInput').value;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      clearBtn.classList.toggle('hidden', val.length === 0);
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      updateClearButtonVisibility();
+      document.querySelectorAll('.topic-pill').forEach(p => p.classList.remove('liquid-pill-active'));
+      input.focus();
+      executeSearch(1);
+    }
+
+    function resetToHome(event) {
+      if (event) event.preventDefault();
+      resetAllFilters();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('searchInput').value = '';
+      updateClearButtonVisibility();
+      document.querySelectorAll('.topic-pill').forEach(p => p.classList.remove('liquid-pill-active'));
+      scopeMode = 'all_id';
+      onlyOpenAccess = false;
+      document.getElementById('yearFilterSelect').value = 'all';
+      document.getElementById('sortFilterSelect').value = 'relevance';
+      syncFilterButtonsUI();
+      executeSearch(1);
+    }
+
+    /**
+     * FILTER TOGGLE HANDLERS
+     */
+    function setScopeFilter(mode) {
+      scopeMode = mode;
+      syncFilterButtonsUI();
+      executeSearch(1);
+    }
+
+    function toggleOaFilter() {
+      onlyOpenAccess = !onlyOpenAccess;
+      syncFilterButtonsUI();
+      executeSearch(1);
+    }
+
+    function syncFilterButtonsUI() {
+      const allIdBtn = document.getElementById('filterAllIdBtn');
+      const langIdBtn = document.getElementById('filterLangIdBtn');
+      const oaBtn = document.getElementById('filterOaBtn');
+
+      if (scopeMode === 'all_id') {
+        allIdBtn.classList.add('liquid-pill-active');
+        langIdBtn.classList.remove('liquid-pill-active');
+      } else {
+        langIdBtn.classList.add('liquid-pill-active');
+        allIdBtn.classList.remove('liquid-pill-active');
+      }
+
+      if (onlyOpenAccess) {
+        oaBtn.classList.add('liquid-pill-active');
+      } else {
+        oaBtn.classList.remove('liquid-pill-active');
+      }
+    }
+
+    function handleSearchSubmit(event) {
+      event.preventDefault();
+      executeSearch(1);
+    }
+
+    /**
+     * RECONSTRUCT OPENALEX INVERTED INDEX ABSTRACT INTO CLEAN PARAGRAPH
+     */
+    function reconstructAbstract(invertedIndex) {
+      if (!invertedIndex || typeof invertedIndex !== 'object') return null;
+      try {
+        const tokens = [];
+        for (const [word, positions] of Object.entries(invertedIndex)) {
+          if (Array.isArray(positions)) {
+            for (const pos of positions) {
+              tokens.push({ pos, word });
+            }
+          }
+        }
+        if (tokens.length === 0) return null;
+        tokens.sort((a, b) => a.pos - b.pos);
+        return tokens.map(t => t.word).join(' ').replace(/\s+/g, ' ').trim();
+      } catch (e) {
+        return null;
+      }
+    }
+
+    /**
+     * FETCH INDONESIAN ACADEMIC JOURNALS FROM OPENALEX API (WITH CROSSREF FALLBACK)
+     */
+    async function executeSearch(page = 1) {
+      currentPage = page;
+      const query = document.getElementById('searchInput').value.trim();
+      const yearRange = document.getElementById('yearFilterSelect').value;
+      const sortChoice = document.getElementById('sortFilterSelect').value;
+
+      setLoadingState(true);
+
+      try {
+        const url = new URL('https://api.openalex.org/works');
+        url.searchParams.set('page', page.toString());
+        url.searchParams.set('per-page', perPage.toString());
+        url.searchParams.set('mailto', 'halo@jurnal-id.app');
+
+        // Locked strictly to Indonesian institutional affiliations
+        const filters = ['authorships.institutions.country_code:ID'];
+
+        if (query) {
+          url.searchParams.set('search', query);
+        }
+
+        if (scopeMode === 'lang_id') {
+          filters.push('language:id');
+        }
+
+        if (onlyOpenAccess) {
+          filters.push('is_oa:true');
+        }
+
+        if (yearRange === '2024-2026') {
+          filters.push('publication_year:2024-2026');
+        } else if (yearRange === '2021-2023') {
+          filters.push('publication_year:2021-2023');
+        } else if (yearRange === '<=2020') {
+          filters.push('publication_year:<=2020');
+        }
+
+        url.searchParams.set('filter', filters.join(','));
+
+        // Sorting logic
+        if (!query && sortChoice === 'relevance') {
+          url.searchParams.set('sort', 'publication_year:desc');
+        } else if (sortChoice === 'recent') {
+          url.searchParams.set('sort', 'publication_year:desc');
+        } else if (sortChoice === 'cited') {
+          url.searchParams.set('sort', 'cited_by_count:desc');
+        } else {
+          url.searchParams.set('sort', 'relevance_score:desc');
+        }
+
+        const response = await fetch(url.toString());
+        if (!response.ok) {
+          throw new Error(`OpenAlex status ${response.status}`);
+        }
+
+        const data = await response.json();
+        totalMatches = data.meta?.count || 0;
+
+        papersList = (data.results || []).map(item => {
+          const authors = (item.authorships || [])
+            .map(a => a.author?.display_name)
+            .filter(Boolean);
+
+          // Extract Indonesian university / institution name
+          let indonesianInstitution = '';
+          for (const auth of (item.authorships || [])) {
+            const inst = (auth.institutions || []).find(i => i.country_code === 'ID') || (auth.institutions || [])[0];
+            if (inst && inst.display_name) {
+              indonesianInstitution = inst.display_name;
+              break;
+            }
+          }
+
+          const venue = item.primary_location?.source?.display_name || indonesianInstitution || 'Jurnal Ilmiah Indonesia';
+          const doiClean = item.doi ? item.doi.replace(/^https?:\/\/doi\.org\//i, '') : null;
+          const pdfUrl = item.best_oa_location?.pdf_url || item.open_access?.oa_url || item.best_oa_location?.landing_page_url || null;
+          const targetUrl = pdfUrl || item.doi || item.id;
+          const abstractText = reconstructAbstract(item.abstract_inverted_index);
+
+          return {
+            id: item.id,
+            title: item.display_name || item.title || 'Judul Publikasi Tidak Tersedia',
+            authors: authors.length > 0 ? authors : ['Penulis Tidak Tercantum'],
+            institution: indonesianInstitution,
+            venue: venue,
+            year: item.publication_year || 'n.d.',
+            citedBy: item.cited_by_count ?? 0,
+            isOA: Boolean(item.open_access?.is_oa),
+            hasPdf: Boolean(item.best_oa_location?.pdf_url || item.open_access?.oa_url),
+            url: targetUrl,
+            doi: doiClean,
+            language: item.language || 'id',
+            abstract: abstractText || 'Abstrak tidak tersedia dalam metadata publikasi ini. Silakan klik tombol "Buka PDF / Jurnal" untuk membaca naskah lengkap di laman penerbit.'
+          };
+        });
+
+        renderResults(query);
+      } catch (err) {
+        console.warn('OpenAlex error, trying Crossref fallback:', err);
+        await fallbackCrossrefSearch(query, page);
+      } finally {
+        setLoadingState(false);
+      }
+    }
+
+    /**
+     * CROSSREF API FALLBACK FOR INDONESIAN JOURNALS
+     */
+    async function fallbackCrossrefSearch(query, page) {
+      try {
+        const searchTerm = query ? `${query} Indonesia` : 'Jurnal Indonesia';
+        const offset = (page - 1) * perPage;
+        const crUrl = `https://api.crossref.org/works?query=${encodeURIComponent(searchTerm)}&rows=${perPage}&offset=${offset}`;
+        const res = await fetch(crUrl);
+        if (!res.ok) throw new Error('Crossref fallback failed');
+
+        const json = await res.json();
+        const items = json.message?.items || [];
+        totalMatches = json.message?.['total-results'] || items.length;
+
+        papersList = items.map(item => {
+          const title = Array.isArray(item.title) ? item.title[0] : (item.title || 'Judul Tidak Tersedia');
+          const authors = (item.author || []).map(a => [a.given, a.family].filter(Boolean).join(' ')).filter(Boolean);
+          const venue = Array.isArray(item['container-title']) ? item['container-title'][0] : 'Jurnal Akademik Indonesia';
+          const year = item.published?.['date-parts']?.[0]?.[0] || 'n.d.';
+          const cleanAbs = item.abstract ? item.abstract.replace(/<[^>]+>/g, '').trim() : null;
+
+          return {
+            id: item.DOI || title,
+            title: title,
+            authors: authors.length ? authors : ['Penulis Tidak Tercantum'],
+            institution: item.publisher || 'Penerbit Indonesia',
+            venue: venue,
+            year: year,
+            citedBy: item['is-referenced-by-count'] || 0,
+            isOA: Boolean(item.link && item.link.length > 0),
+            hasPdf: Boolean(item.link && item.link.length > 0),
+            url: item.URL || (item.DOI ? `https://doi.org/${item.DOI}` : '#'),
+            doi: item.DOI || null,
+            language: 'id',
+            abstract: cleanAbs || 'Abstrak tidak tersedia dalam metadata. Klik "Buka Jurnal" untuk melihat publikasi lengkap.'
+          };
+        });
+
+        renderResults(query);
+      } catch (fallbackErr) {
+        showErrorState('Gagal memuat daftar jurnal Indonesia. Pastikan koneksi internet aktif lalu coba lagi.');
+      }
+    }
+
+    /**
+     * RENDER JOURNAL CARDS
+     */
+    function renderResults(query) {
+      const container = document.getElementById('resultsContainer');
+      const emptyCard = document.getElementById('emptyStateCard');
+      const errorCard = document.getElementById('errorStateCard');
+      const pagination = document.getElementById('paginationContainer');
+      const statusText = document.getElementById('statusSummaryText');
+      const pageBadgeTop = document.getElementById('pageBadgeTop');
+
+      errorCard.classList.add('hidden');
+      container.innerHTML = '';
+
+      const formattedCount = totalMatches.toLocaleString('id-ID');
+      if (query) {
+        statusText.innerHTML = `Menampilkan <strong class="text-theme-primary">${formattedCount}</strong> riset Indonesia untuk "<strong class="text-crystal">${escapeHtml(query)}</strong>"`;
+      } else {
+        statusText.innerHTML = `Menampilkan <strong class="text-theme-primary">${formattedCount}</strong> publikasi ilmiah dari institusi Indonesia`;
+      }
+
+      if (papersList.length === 0) {
+        emptyCard.classList.remove('hidden');
+        pagination.classList.add('hidden');
+        pageBadgeTop.textContent = 'Halaman 0';
+        return;
+      }
+
+      emptyCard.classList.add('hidden');
+      pagination.classList.remove('hidden');
+
+      const totalPages = Math.max(1, Math.ceil(totalMatches / perPage));
+      pageBadgeTop.textContent = `Halaman ${currentPage} dari ${totalPages.toLocaleString('id-ID')}`;
+      document.getElementById('pageIndicatorBottom').textContent = `${currentPage} / ${totalPages.toLocaleString('id-ID')}`;
+      document.getElementById('prevPageBtn').disabled = currentPage <= 1;
+      document.getElementById('nextPageBtn').disabled = currentPage >= totalPages;
+
+      papersList.forEach((paper, index) => {
+        const isSaved = savedPapers.some(sp => sp.id === paper.id);
+        const authorPreview = paper.authors.length > 3
+          ? `${paper.authors.slice(0, 3).join(', ')} dkk.`
+          : paper.authors.join(', ');
+
+        const snippet = paper.abstract.length > 220
+          ? paper.abstract.slice(0, 220).trim() + '...'
+          : paper.abstract;
+
+        const subLocation = paper.institution && paper.institution !== paper.venue
+          ? `${paper.venue} • ${paper.institution}`
+          : paper.venue;
+
+        const card = document.createElement('article');
+        card.className = 'liquid-card p-5 sm:p-6 flex flex-col gap-3.5';
+
+        card.innerHTML = `
+          <!-- Badges Row -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold badge-neutral">
+                ${escapeHtml(String(paper.year))}
+              </span>
+              ${paper.isOA 
+                ? `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emeraldSoft"></span>
+                    PDF Gratis
+                   </span>` 
+                : `<span class="px-3 py-1 rounded-full text-xs font-medium badge-neutral text-theme-muted">
+                    Tautan Penerbit
+                   </span>`
+              }
+              ${paper.language === 'id' 
+                ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-blue-500/15 text-crystal dark:text-sky-300">Bahasa Indonesia</span>` 
+                : ''
+              }
+            </div>
+
+            <span class="text-xs font-medium text-theme-muted">
+              Dikutip <strong class="text-theme-primary">${paper.citedBy.toLocaleString('id-ID')}×</strong>
+            </span>
+          </div>
+
+          <!-- Title & Meta -->
+          <div>
+            <h2 class="font-display font-bold text-lg sm:text-xl text-theme-primary leading-snug mb-1.5">
+              <button type="button" onclick="openDetailModal(${index}, 'abstract')" class="text-left hover:text-crystal transition-colors cursor-pointer">
+                ${escapeHtml(paper.title)}
+              </button>
+            </h2>
+            <p class="text-xs sm:text-sm font-medium text-crystal dark:text-sky-400 mb-0.5">
+              ${escapeHtml(authorPreview)}
+            </p>
+            <p class="text-xs text-theme-muted line-clamp-1">
+              ${escapeHtml(subLocation)}
+            </p>
+          </div>
+
+          <!-- Abstract Preview -->
+          <p class="text-xs sm:text-sm text-theme-secondary leading-relaxed">
+            ${escapeHtml(snippet)}
+          </p>
+
+          <!-- Clean Pill Action Buttons -->
+          <div class="pt-1 flex flex-wrap items-center gap-2">
+            <button 
+              type="button" 
+              onclick="openDetailModal(${index}, 'abstract')"
+              class="liquid-pill px-4 py-2 text-xs font-semibold hover:text-crystal cursor-pointer"
+            >
+              Baca Abstrak &amp; Sitasi
+            </button>
+
+            <button 
+              type="button" 
+              onclick="toggleSavePaper(${index})"
+              class="liquid-pill px-4 py-2 text-xs font-semibold cursor-pointer ${
+                isSaved ? 'bg-blue-500/20 text-crystal dark:text-sky-300 border-blue-400/40' : 'hover:text-crystal'
+              }"
+            >
+              ${isSaved ? '✓ Tersimpan' : '+ Simpan'}
+            </button>
+
+            <a 
+              href="${escapeHtml(paper.url)}" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="ml-auto bg-crystal hover:bg-crystalHover text-white text-xs font-semibold px-4 py-2 rounded-full shadow-sm shadow-blue-500/25 inline-flex items-center gap-1 transition-all"
+            >
+              <span>${paper.hasPdf ? 'Buka PDF' : 'Buka Jurnal'}</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </a>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function changePage(delta) {
+      const target = currentPage + delta;
+      if (target < 1) return;
+      executeSearch(target);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLoadingState(loading) {
+      const skeleton = document.getElementById('loadingSkeleton');
+      const container = document.getElementById('resultsContainer');
+      const emptyCard = document.getElementById('emptyStateCard');
+      const errorCard = document.getElementById('errorStateCard');
+
+      if (loading) {
+        skeleton.classList.remove('hidden');
+        container.classList.add('hidden');
+        emptyCard.classList.add('hidden');
+        errorCard.classList.add('hidden');
+      } else {
+        skeleton.classList.add('hidden');
+        container.classList.remove('hidden');
+      }
+    }
+
+    function showErrorState(message) {
+      document.getElementById('resultsContainer').classList.add('hidden');
+      document.getElementById('paginationContainer').classList.add('hidden');
+      document.getElementById('emptyStateCard').classList.add('hidden');
+      const errCard = document.getElementById('errorStateCard');
+      errCard.classList.remove('hidden');
+      document.getElementById('errorMessageText').textContent = message;
+    }
+
+    /**
+     * DETAIL & CITATION MODAL
+     */
+    function openDetailModal(index, focusMode = 'abstract') {
+      const paper = papersList[index];
+      if (!paper) return;
+      activeDetailPaper = paper;
+
+      const badges = document.getElementById('modalHeaderBadges');
+      badges.innerHTML = `
+        <span class="px-3 py-1 rounded-full text-xs font-bold badge-neutral">${escapeHtml(String(paper.year))}</span>
+        ${paper.isOA 
+          ? `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PDF Gratis</span>` 
+          : `<span class="px-3 py-1 rounded-full text-xs font-medium badge-neutral text-theme-muted">Tautan Penerbit</span>`
+        }
+        <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-500/15 text-crystal dark:text-sky-300">Dikutip ${paper.citedBy}×</span>
+      `;
+
+      document.getElementById('modalTitle').textContent = paper.title;
+      document.getElementById('modalAuthors').textContent = paper.authors.join(', ');
+      document.getElementById('modalInstitutionVenue').textContent =
+        [paper.venue, paper.institution, paper.doi ? `DOI: ${paper.doi}` : ''].filter(Boolean).join(' • ');
+      document.getElementById('modalAbstract').textContent = paper.abstract;
+
+      document.getElementById('modalPdfLink').href = paper.url;
+
+      const saveBtn = document.getElementById('modalSaveToggleBtn');
+      const updateModalSaveBtn = () => {
+        const saved = savedPapers.some(sp => sp.id === paper.id);
+        saveBtn.textContent = saved ? '✓ Tersimpan di Daftar' : '+ Simpan Jurnal';
+        saveBtn.className = saved
+          ? 'liquid-pill px-5 py-2.5 text-xs sm:text-sm font-semibold bg-blue-500/20 text-crystal dark:text-sky-300 cursor-pointer'
+          : 'liquid-pill px-5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer';
+      };
+      updateModalSaveBtn();
+
+      saveBtn.onclick = () => {
+        toggleSavePaper(index);
+        updateModalSaveBtn();
+      };
+
+      switchModalCitationFormat(activeCiteStyle);
+      document.getElementById('detailModal').classList.remove('hidden');
+
+      if (focusMode === 'cite') {
+        setTimeout(() => {
+          document.getElementById('modalCitationBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
+      }
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    function switchModalCitationFormat(style) {
+      activeCiteStyle = style;
+      if (!activeDetailPaper) return;
+
+      document.querySelectorAll('.modal-cite-tab').forEach(btn => {
+        if (btn.getAttribute('data-cite-tab') === style) {
+          btn.classList.add('bg-crystal', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-theme-muted');
+        } else {
+          btn.classList.remove('bg-crystal', 'text-white', 'shadow-sm');
+          btn.classList.add('text-theme-muted');
+        }
+      });
+
+      document.getElementById('modalCitationBox').value = formatCitation(activeDetailPaper, style);
+    }
+
+    function formatCitation(paper, style) {
+      const year = paper.year || 'n.d.';
+      const title = paper.title;
+      const venue = paper.venue;
+      const link = paper.doi ? `https://doi.org/${paper.doi}` : paper.url;
+
+      const toLastInitial = (name) => {
+        const parts = name.trim().split(/\s+/);
+        if (parts.length === 1) return parts[0];
+        const last = parts.pop();
+        return `${last}, ${parts.map(p => p[0].toUpperCase() + '.').join(' ')}`;
+      };
+
+      const toInitialLast = (name) => {
+        const parts = name.trim().split(/\s+/);
+        if (parts.length === 1) return parts[0];
+        const last = parts.pop();
+        return `${parts.map(p => p[0].toUpperCase() + '.').join(' ')} ${last}`;
+      };
+
+      if (style === 'apa') {
+        const list = paper.authors.map(toLastInitial);
+        let authorStr = list[0];
+        if (list.length === 2) {
+          authorStr = `${list[0]} & ${list[1]}`;
+        } else if (list.length > 2) {
+          const last = list.pop();
+          authorStr = `${list.join(', ')}, & ${last}`;
+        }
+        return `${authorStr} (${year}). ${title}. ${venue}. ${link}`;
+      }
+
+      if (style === 'ieee') {
+        const list = paper.authors.map(toInitialLast);
+        const authorStr = list.length > 3 ? `${list[0]} et al.` : list.join(', ');
+        return `${authorStr}, "${title}," ${venue}, ${year}.${paper.doi ? ` doi: ${paper.doi}.` : ''}`;
+      }
+
+      if (style === 'mla') {
+        const firstParts = paper.authors[0].trim().split(/\s+/);
+        let firstMla = paper.authors[0];
+        if (firstParts.length > 1) {
+          const last = firstParts.pop();
+          firstMla = `${last}, ${firstParts.join(' ')}`;
+        }
+        const authorStr = paper.authors.length > 1 ? `${firstMla}, dkk.` : `${firstMla}.`;
+        return `${authorStr} "${title}." ${venue}, ${year}, ${link}.`;
+      }
+
+      if (style === 'bibtex') {
+        const keyBase = paper.authors[0].trim().split(/\s+/).pop().replace(/[^a-zA-Z0-9]/g, '').toLowerCase() || 'penulis';
+        return `@article{${keyBase}${year},\n  title = {${title}},\n  author = {${paper.authors.join(' and ')}},\n  journal = {${venue}},\n  year = {${year}}${paper.doi ? `,\n  doi = {${paper.doi}}` : ''}\n}`;
+      }
+
+      return '';
+    }
+
+    function copyModalCitation() {
+      const box = document.getElementById('modalCitationBox');
+      box.select();
+      box.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Sitasi berhasil disalin ke clipboard');
+      } catch (e) {
+        showToast('Gagal menyalin sitasi');
+      }
+    }
+
+    /**
+     * SAVED PAPERS SIDE DRAWER (LOCALSTORAGE)
+     */
+    function loadSavedPapers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        savedPapers = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        savedPapers = [];
+      }
+      updateSavedUI();
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedPapers));
+      } catch (e) {
+        console.warn('Penyimpanan lokal penuh');
+      }
+      updateSavedUI();
+    }
+
+    function toggleSavePaper(index) {
+      const paper = papersList[index];
+      if (!paper) return;
+
+      const idx = savedPapers.findIndex(sp => sp.id === paper.id);
+      if (idx > -1) {
+        savedPapers.splice(idx, 1);
+        showToast('Dihapus dari daftar tersimpan');
+      } else {
+        savedPapers.unshift(paper);
+        showToast('Jurnal disimpan ke daftar bacaan');
+      }
+
+      saveToStorage();
+      renderResults(document.getElementById('searchInput').value.trim());
+    }
+
+    function removeSavedItem(savedIndex) {
+      savedPapers.splice(savedIndex, 1);
+      saveToStorage();
+      renderResults(document.getElementById('searchInput').value.trim());
+      showToast('Jurnal dihapus');
+    }
+
+    function clearAllSavedPapers() {
+      if (savedPapers.length === 0) return;
+      savedPapers = [];
+      saveToStorage();
+      renderResults(document.getElementById('searchInput').value.trim());
+      showToast('Semua daftar tersimpan dikosongkan');
+    }
+
+    function updateSavedUI() {
+      document.getElementById('savedBadgeCount').textContent = savedPapers.length;
+      document.getElementById('savedModalCount').textContent = savedPapers.length;
+      renderSavedItemsList();
+    }
+
+    function toggleSavedDrawer(open) {
+      const drawer = document.getElementById('savedDrawerBackdrop');
+      drawer.classList.toggle('hidden', !open);
+      if (open) renderSavedItemsList();
+    }
+
+    function renderSavedItemsList() {
+      const list = document.getElementById('savedItemsList');
+      if (savedPapers.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <p class="font-display font-bold text-base text-theme-primary mb-1">Belum Ada Jurnal Tersimpan</p>
+            <p class="text-xs sm:text-sm text-theme-muted">
+              Klik tombol "+ Simpan" pada hasil pencarian untuk mengumpulkan referensi daftar pustaka Anda.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = '';
+      savedPapers.forEach((paper, i) => {
+        const card = document.createElement('div');
+        card.className = 'liquid-inner-box rounded-2xl p-4 space-y-2';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-xs font-semibold text-crystal dark:text-sky-400">${escapeHtml(String(paper.year))} • ${escapeHtml(paper.venue)}</span>
+            <button 
+              type="button" 
+              onclick="removeSavedItem(${i})" 
+              class="text-xs font-medium text-theme-muted hover:text-red-500 cursor-pointer"
+            >
+              Hapus
+            </button>
+          </div>
+          <h4 class="font-display font-bold text-sm text-theme-primary leading-snug">
+            ${escapeHtml(paper.title)}
+          </h4>
+          <p class="text-xs text-theme-muted">
+            ${escapeHtml(paper.authors.slice(0, 3).join(', '))}${paper.authors.length > 3 ? ' dkk.' : ''}
+          </p>
+          <div class="pt-1 flex items-center gap-2">
+            <button 
+              type="button" 
+              onclick="copySingleSavedApa(${i})"
+              class="liquid-pill px-3 py-1 text-xs font-semibold hover:text-crystal cursor-pointer"
+            >
+              Salin APA
+            </button>
+            <a 
+              href="${escapeHtml(paper.url)}" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-crystal dark:text-sky-400 hover:underline ml-auto"
+            >
+              Buka Jurnal &nearr;
+            </a>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function copySingleSavedApa(savedIndex) {
+      const paper = savedPapers[savedIndex];
+      if (!paper) return;
+      copyTextFallback(formatCitation(paper, 'apa'));
+      showToast('Sitasi APA disalin');
+    }
+
+    function copyAllBibliographyApa() {
+      if (savedPapers.length === 0) {
+        showToast('Daftar tersimpan masih kosong');
+        return;
+      }
+      const allText = savedPapers.map(p => formatCitation(p, 'apa')).join('\n\n');
+      copyTextFallback(allText);
+      showToast(`${savedPapers.length} daftar pustaka (APA) disalin!`);
+    }
+
+    function downloadBibliographyTxt() {
+      if (savedPapers.length === 0) {
+        showToast('Daftar tersimpan masih kosong');
+        return;
+      }
+      const header = 'DAFTAR PUSTAKA (APA 7TH) — JUJUR (JUMPA JURNAL)\n================================================\n\n';
+      const body = savedPapers.map(p => formatCitation(p, 'apa')).join('\n\n');
+      triggerDownload(header + body, 'daftar-pustaka-jujur.txt', 'text/plain;charset=utf-8');
+      showToast('File .TXT berhasil diunduh');
+    }
+
+    function downloadBibliographyBib() {
+      if (savedPapers.length === 0) {
+        showToast('Daftar tersimpan masih kosong');
+        return;
+      }
+      const body = savedPapers.map(p => formatCitation(p, 'bibtex')).join('\n\n');
+      triggerDownload(body, 'referensi-jujur.bib', 'application/x-bibtex;charset=utf-8');
+      showToast('File .BIB berhasil diunduh');
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function copyTextFallback(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
+
+    /**
+     * TOAST & ESCAPE HELPERS
+     */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('glassToast');
+      document.getElementById('glassToastText').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
